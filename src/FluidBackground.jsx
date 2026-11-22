@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
-import useFluidCursor from './useFluidCursor';
+import initFluidCursor from './useFluidCursor';
 
 export default function FluidBackground() {
   useEffect(() => {
-    useFluidCursor();
+    initFluidCursor();
   }, []);
 
   return (

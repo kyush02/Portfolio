@@ -4,11 +4,14 @@ export default function ContactSection() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
 
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
   const [statusType, setStatusType] = useState(''); // 'success' | 'error'
+  const [showMailtoFallback, setShowMailtoFallback] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -31,12 +34,20 @@ export default function ContactSection() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    const cleanName = name.trim();
+    const cleanEmail = email.trim();
     const cleanSubject = subject.trim();
     const cleanMessage = message.trim();
 
-    if (!cleanSubject || !cleanMessage) {
+    if (!cleanEmail || !cleanSubject || !cleanMessage) {
       setStatusType('error');
-      setStatusMessage('Please fill out all fields before sending.');
+      setStatusMessage('Please fill out all required fields (Email, Subject, and Message).');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setStatusType('error');
+      setStatusMessage('Please enter a valid email address.');
       return;
     }
 
@@ -48,6 +59,7 @@ export default function ContactSection() {
 
     setIsSubmitting(true);
     setStatusMessage('');
+    setShowMailtoFallback(false);
 
     try {
       const response = await fetch('/api/contact', {
@@ -56,29 +68,44 @@ export default function ContactSection() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
+          name: cleanName,
+          email: cleanEmail,
           subject: cleanSubject,
           message: cleanMessage,
         }),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       if (response.ok && data.success) {
         setStatusType('success');
         setStatusMessage("Message sent successfully! I'll get back to you soon.");
+        setName('');
+        setEmail('');
         setSubject('');
         setMessage('');
+        setShowMailtoFallback(false);
       } else {
         setStatusType('error');
-        setStatusMessage('Something went wrong. Please try again.');
+        const errText = data.error || 'Delivery failed. You can send your message directly via email below.';
+        setStatusMessage(errText);
+        setShowMailtoFallback(true);
       }
     } catch (err) {
+      console.error('Contact submit error:', err);
       setStatusType('error');
-      setStatusMessage('Something went wrong. Please try again.');
+      setStatusMessage('Network issue. You can send your message directly via email below.');
+      setShowMailtoFallback(true);
     } finally {
       setIsSubmitting(false);
     }
   };
+
+  const directMailtoHref = `mailto:kyushkumar212@gmail.com?subject=${encodeURIComponent(
+    subject ? `[Portfolio] ${subject}` : 'Portfolio Inquiry'
+  )}&body=${encodeURIComponent(
+    `Hi Kyush,\n\n${message || ''}\n\n---\nFrom: ${name || 'Visitor'}\nReply to: ${email || ''}`
+  )}`;
 
   return (
     <section
@@ -94,8 +121,25 @@ export default function ContactSection() {
           </p>
         </div>
 
-        {/* 2 Clean Social Cards: GitHub & LinkedIn */}
-        <div className="contact-cards-grid two-columns">
+        {/* 3 Quick Contact Cards: Direct Email, GitHub & LinkedIn */}
+        <div className="contact-cards-grid three-columns">
+          <a
+            href="mailto:kyushkumar212@gmail.com"
+            className="contact-card"
+            aria-label="Send direct email to kyushkumar212@gmail.com"
+          >
+            <div className="contact-icon-wrapper">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </div>
+            <div className="contact-card-info">
+              <span className="contact-label">Email Directly</span>
+              <span className="contact-value">kyushkumar212@gmail.com</span>
+            </div>
+          </a>
+
           <a
             href="https://github.com/kyush02"
             target="_blank"
@@ -138,22 +182,54 @@ export default function ContactSection() {
           <div className="form-header-block">
             <h3 className="form-title">Let's Connect</h3>
             <p className="form-subtitle">
-              Have a suggestion, idea, question, or just want to connect? Feel free to drop me a message.
+              Have a suggestion, opportunity, or question? Send a message directly and I will reply to your email.
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="contact-form">
+            <div className="form-row-2">
+              <div className="form-group">
+                <label htmlFor="contact-name" className="form-label">
+                  Your Name
+                </label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g. John Doe"
+                  className="form-input"
+                  disabled={isSubmitting}
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="contact-email" className="form-label">
+                  Your Email <span className="label-required">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="e.g. john@example.com"
+                  className="form-input"
+                  required
+                  disabled={isSubmitting}
+                />
+              </div>
+            </div>
 
             <div className="form-group">
               <label htmlFor="contact-subject" className="form-label">
-                Subject
+                Subject <span className="label-required">*</span>
               </label>
               <input
                 type="text"
                 id="contact-subject"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                placeholder="Subject of your message"
+                placeholder="What is this regarding?"
                 className="form-input"
                 required
                 disabled={isSubmitting}
@@ -162,13 +238,13 @@ export default function ContactSection() {
 
             <div className="form-group">
               <label htmlFor="contact-message" className="form-label">
-                Message
+                Message <span className="label-required">*</span>
               </label>
               <textarea
                 id="contact-message"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Write your message here..."
+                placeholder="Write your message here (min. 5 characters)..."
                 className="form-textarea"
                 rows={5}
                 required
@@ -193,10 +269,28 @@ export default function ContactSection() {
               </div>
             )}
 
+            {showMailtoFallback && (
+              <div className="mailto-fallback-box">
+                <p className="mailto-fallback-text">
+                  Direct option: You can send this exact message directly using your email client:
+                </p>
+                <a
+                  href={directMailtoHref}
+                  className="mailto-fallback-btn"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                  <span>Open in Mail / Gmail Client</span>
+                </a>
+              </div>
+            )}
+
             <div className="form-action-row">
               <button
                 type="submit"
-                disabled={isSubmitting || !subject.trim() || !message.trim()}
+                disabled={isSubmitting || !email.trim() || !subject.trim() || !message.trim()}
                 className="contact-submit-btn"
               >
                 {isSubmitting ? (

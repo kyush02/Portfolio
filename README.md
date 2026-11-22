@@ -18,7 +18,7 @@ A modern, fast, and interactive personal portfolio web application built with **
 - **⚙️ Dynamic Skills Matrix**: Categorized tech stack badges (Python, C++, HTML, CSS, Git, VS Code).
 - **💻 Featured Projects**: Curated project cards with live links and GitHub repository shortcuts (*MineSafe*, *HTML & CSS Projects*).
 - **📄 Resume Modal Viewer**: In-app PDF viewer modal with instant one-click downloading and direct PDF opening.
-- **📬 Serverless Contact Form**: Direct email delivery to `kyushkumar@gmail.com` powered by **Resend** and Vercel Serverless Functions.
+- **📬 Serverless Contact Form**: Direct email delivery to `kyushkumar212@gmail.com` powered by **Resend** and Vercel Serverless Functions with one-click direct email fallback.
 - **📊 Vercel Analytics & Speed Insights**: Integrated real-time telemetry and Web Vitals monitoring.
 
 ---
@@ -63,11 +63,17 @@ npm run build
 
 ## 🔑 Environment Variables
 
-To enable email delivery via the contact form, set the following variable in your environment or Vercel project settings:
+To enable email delivery via the contact form, configure the following variables in your local `.env` or in Vercel (**Project Settings → Environment Variables**):
 
 ```env
-RESEND_API_KEY=your_resend_api_key_here
+# Resend API Key from https://resend.com/api-keys
+RESEND_API_KEY=re_your_resend_api_key_here
+
+# Destination email (Must match your registered Resend account email if using free tier with onboarding@resend.dev)
+RECIPIENT_EMAIL=kyushkumar212@gmail.com
 ```
+
+> **Important**: If `RESEND_API_KEY` is not configured in Vercel, the form gracefully falls back and offers visitors a one-click button to send their message directly to your inbox via their default mail client/Gmail.
 
 ---
 
