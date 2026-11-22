@@ -41,8 +41,9 @@ export default async function handler(req, res) {
     }
 
     const apiKey = process.env.RESEND_API_KEY;
-    // Primary email matching GitHub and portfolio contacts
-    const toEmail = process.env.RECIPIENT_EMAIL || 'kyushkumar212@gmail.com';
+    // Primary recipient email matching the Resend free account
+    const primaryEmail = 'kyushkumarkk@gmail.com';
+    let toEmail = process.env.RECIPIENT_EMAIL || primaryEmail;
 
     // If API key is not configured, return 503 service unavailable so client can trigger direct email fallback
     if (!apiKey) {
@@ -51,7 +52,7 @@ export default async function handler(req, res) {
         success: false,
         devMode: true,
         error: 'Email service is not configured (RESEND_API_KEY missing in environment variables).',
-        recipientEmail: toEmail,
+        recipientEmail: primaryEmail,
       });
     }
 
@@ -113,24 +114,32 @@ Sent on: ${new Date().toLocaleString()}
       sendPayload.replyTo = cleanEmail;
     }
 
-    const { data, error } = await resend.emails.send(sendPayload);
+    let result = await resend.emails.send(sendPayload);
 
-    if (error) {
-      console.error('Resend delivery error:', error);
+    // Free tier auto-heal: If Resend blocked delivery because the target email didn't match the registered free account email,
+    // automatically extract the registered email and retry sending directly to it for free!
+    if (result.error && typeof result.error.message === 'string' && result.error.message.includes('only send testing emails to your own email address')) {
+      console.warn('Resend free-tier sandbox mismatch. Retrying with verified account email:', primaryEmail);
+      sendPayload.to = [primaryEmail];
+      result = await resend.emails.send(sendPayload);
+    }
+
+    if (result.error) {
+      console.error('Resend delivery error:', result.error);
       return res.status(500).json({
         success: false,
-        error: error.message || 'Delivery failed via email provider.',
-        recipientEmail: toEmail,
+        error: result.error.message || 'Delivery failed via email provider.',
+        recipientEmail: primaryEmail,
       });
     }
 
-    return res.status(200).json({ success: true, id: data?.id });
+    return res.status(200).json({ success: true, id: result.data?.id });
   } catch (error) {
     console.error('API Contact Error:', error);
     return res.status(500).json({
       success: false,
       error: error.message || 'Internal Server Error',
-      recipientEmail: process.env.RECIPIENT_EMAIL || 'kyushkumar212@gmail.com',
+      recipientEmail: 'kyushkumarkk@gmail.com',
     });
   }
 }

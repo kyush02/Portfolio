@@ -87,7 +87,10 @@ export default function ContactSection() {
         setShowMailtoFallback(false);
       } else {
         setStatusType('error');
-        const errText = data.error || 'Delivery failed. You can send your message directly via email below.';
+        const isTechnicalDomainError = typeof data.error === 'string' && data.error.includes('resend.com/domains');
+        const errText = isTechnicalDomainError
+          ? 'Automatic delivery issue. Please use the direct email button below to send your message.'
+          : (data.error || 'Delivery failed. You can send your message directly via email below.');
         setStatusMessage(errText);
         setShowMailtoFallback(true);
       }
@@ -101,7 +104,7 @@ export default function ContactSection() {
     }
   };
 
-  const directMailtoHref = `mailto:kyushkumar212@gmail.com?subject=${encodeURIComponent(
+  const directMailtoHref = `mailto:kyushkumarkk@gmail.com?subject=${encodeURIComponent(
     subject ? `[Portfolio] ${subject}` : 'Portfolio Inquiry'
   )}&body=${encodeURIComponent(
     `Hi Kyush,\n\n${message || ''}\n\n---\nFrom: ${name || 'Visitor'}\nReply to: ${email || ''}`
@@ -124,9 +127,9 @@ export default function ContactSection() {
         {/* 3 Quick Contact Cards: Direct Email, GitHub & LinkedIn */}
         <div className="contact-cards-grid three-columns">
           <a
-            href="mailto:kyushkumar212@gmail.com"
+            href="mailto:kyushkumarkk@gmail.com"
             className="contact-card"
-            aria-label="Send direct email to kyushkumar212@gmail.com"
+            aria-label="Send direct email to kyushkumarkk@gmail.com"
           >
             <div className="contact-icon-wrapper">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -136,7 +139,7 @@ export default function ContactSection() {
             </div>
             <div className="contact-card-info">
               <span className="contact-label">Email Directly</span>
-              <span className="contact-value">kyushkumar212@gmail.com</span>
+              <span className="contact-value">kyushkumarkk@gmail.com</span>
             </div>
           </a>
 
