@@ -86,4 +86,4 @@ RECIPIENT_EMAIL=kyushkumar212@gmail.com
 - 🌐 **Portfolio**: [kyush-portfolio.vercel.app](https://kyush-portfolio.vercel.app/)
 - 💻 **GitHub**: [@kyush02](https://github.com/kyush02)
 - 👔 **LinkedIn**: [kyush-kumar](https://linkedin.com/in/kyush-kumar)
-- ✉️ **Email**: kyushkumar212@gmail.com / kyushkumar@gmail.com
+- ✉️ **Email**: kyushkumar212@gmail.com
