@@ -102,31 +102,31 @@ const PROJECTS = [
         image: '/projects/skiply/skiply_1.png',
         title: 'Smart Attendance Platform',
         description:
-          'Know exactly when you can safely skip — 82% overall attendance with 14 safe skips remaining, AI insight panel, and weekly trend graph',
+          'Editorial landing page featuring instant safe-skip margin preview with a 75% minimum threshold readout',
       },
       {
         image: '/projects/skiply/skiply_2.png',
         title: 'Live Dashboard & Daily Schedule',
         description:
-          'Safe Buffer Active at 78% (134/172 classes) with 26 safe skips and real-time single-tap present/absent marking for all scheduled lectures',
+          '78.86% overall attendance (235/298 attended) with 18 safe skips, target slider, and single-tap present/absent/cancelled logging',
       },
       {
         image: '/projects/skiply/skiply_3.png',
         title: 'Subject-Wise Attendance Standing',
         description:
-          'Detailed per-subject attendance percentages (IoT 86.96%, IWT 88.89%, Math III 76.92%) with AI skip/recovery predictions for 8 courses',
+          'Per-subject safe-skip and recovery breakdown (IoT 85.45%, IWT 87.27%, Math III 78.95%) with threshold progress bars',
       },
       {
         image: '/projects/skiply/skiply_4.png',
         title: 'Visual Calendar Audit',
         description:
-          'Monthly attendance calendar for September 2026 showing color-coded lecture logs for all 8 subjects with subject filter dropdown',
+          'Monthly attendance calendar for December 2026 showing color-coded Present, Absent, and Cancelled status dots',
       },
       {
         image: '/projects/skiply/skiply_5.png',
         title: 'AI Onboarding Wizard',
         description:
-          'Set up your semester in 60 seconds — Vision AI extracts subjects, timings, and holidays from your timetable and college calendar images',
+          '4-step setup flow — upload class timetable and holiday list images to automatically extract courses, timings, and rooms',
       },
     ],
     addressText: 'skiply • smart attendance platform',
