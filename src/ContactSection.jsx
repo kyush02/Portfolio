@@ -104,7 +104,7 @@ export default function ContactSection() {
     }
   };
 
-  const directMailtoHref = `mailto:kyushkumarkk@gmail.com?subject=${encodeURIComponent(
+  const directMailtoHref = `mailto:kyushkumar212@gmail.com?subject=${encodeURIComponent(
     subject ? `[Portfolio] ${subject}` : 'Portfolio Inquiry'
   )}&body=${encodeURIComponent(
     `Hi Kyush,\n\n${message || ''}\n\n---\nFrom: ${name || 'Visitor'}\nReply to: ${email || ''}`
@@ -127,9 +127,9 @@ export default function ContactSection() {
         {/* 3 Quick Contact Cards: Direct Email, GitHub & LinkedIn */}
         <div className="contact-cards-grid three-columns">
           <a
-            href="mailto:kyushkumarkk@gmail.com"
+            href="mailto:kyushkumar212@gmail.com"
             className="contact-card"
-            aria-label="Send direct email to kyushkumarkk@gmail.com"
+            aria-label="Send direct email to kyushkumar212@gmail.com"
           >
             <div className="contact-icon-wrapper">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -139,7 +139,7 @@ export default function ContactSection() {
             </div>
             <div className="contact-card-info">
               <span className="contact-label">Email Directly</span>
-              <span className="contact-value">kyushkumarkk@gmail.com</span>
+              <span className="contact-value">kyushkumar212@gmail.com</span>
             </div>
           </a>
 

@@ -42,7 +42,7 @@ export default async function handler(req, res) {
 
     const apiKey = process.env.RESEND_API_KEY;
     // Primary recipient email matching the Resend free account
-    const primaryEmail = 'kyushkumarkk@gmail.com';
+    const primaryEmail = 'kyushkumar212@gmail.com';
     let toEmail = process.env.RECIPIENT_EMAIL || primaryEmail;
 
     // If API key is not configured, return 503 service unavailable so client can trigger direct email fallback
@@ -139,7 +139,7 @@ Sent on: ${new Date().toLocaleString()}
     return res.status(500).json({
       success: false,
       error: error.message || 'Internal Server Error',
-      recipientEmail: 'kyushkumarkk@gmail.com',
+      recipientEmail: 'kyushkumar212@gmail.com',
     });
   }
 }
