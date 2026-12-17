@@ -3901,6 +3901,391 @@ section,
   background: #0b1120;
 }
 
+/* ==========================================================================
+   Interactive Achievement Cards & Detail Tab Modal
+   ========================================================================== */
+.achievement-card-interactive {
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+
+.achievement-card-interactive:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.achievement-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.achievement-role-chip {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #334155;
+  background: #f1f5f9;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  display: inline-block;
+  letter-spacing: 0.02em;
+}
+
+.achievement-card-cta {
+  margin-top: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #2563eb;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.achievement-card-interactive:hover .achievement-card-cta {
+  gap: 0.55rem;
+}
+
+/* Achievement Modal Overlay & Card */
+.achievement-modal-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  box-sizing: border-box;
+  pointer-events: auto !important;
+  animation: resumeFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.achievement-modal-card {
+  width: 100%;
+  max-width: 660px;
+  max-height: 88vh;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: auto !important;
+}
+
+.achievement-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  flex-shrink: 0;
+}
+
+.achievement-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.achievement-modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.achievement-modal-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.achievement-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #f8fafc;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.achievement-modal-close:hover {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  transform: rotate(90deg);
+}
+
+.achievement-modal-body {
+  padding: 1.35rem 1.5rem 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.achievement-work-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.achievement-work-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.achievement-work-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.achievement-modal-summary {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #475569;
+}
+
+/* Media Showcase inside Modal */
+.achievement-media-block {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  background: #0c131d;
+  flex-shrink: 0;
+}
+
+.achievement-media-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 290px;
+  background: #0c131d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.achievement-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.achievement-media-img.is-contain {
+  object-fit: contain;
+  background: #f5f5f5;
+  padding: 0.75rem;
+  box-sizing: border-box;
+}
+
+.achievement-media-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.95rem;
+  background: #111a28;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.achievement-media-caption {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.achievement-media-thumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.achievement-thumb-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.achievement-thumb-dot.active {
+  width: 20px;
+  border-radius: 4px;
+  background: #3b82f6;
+}
+
+/* Goodies Grid (Google Cloud Study Jams) */
+.achievement-goodies-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.achievement-goodies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.65rem;
+}
+
+.achievement-goodie-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.goodie-emoji {
+  font-size: 1.15rem;
+}
+
+/* Highlights List */
+.achievement-highlights-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.achievement-highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.achievement-modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.achievement-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+/* Dark Theme Overrides for Achievement Modal & Role Chips */
+[data-theme="dark"] .achievement-role-chip {
+  color: #e2e8f0;
+  background: rgba(30, 41, 59, 0.9);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+[data-theme="dark"] .achievement-card-cta {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .achievement-modal-overlay {
+  background: rgba(2, 6, 23, 0.78);
+}
+
+[data-theme="dark"] .achievement-modal-card {
+  background: #0f172a;
+  border-color: rgba(148, 163, 184, 0.2);
+  box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.7);
+}
+
+[data-theme="dark"] .achievement-modal-header {
+  border-bottom-color: rgba(148, 163, 184, 0.14);
+}
+
+[data-theme="dark"] .achievement-modal-title,
+[data-theme="dark"] .achievement-work-title {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .achievement-work-eyebrow {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .achievement-modal-summary {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .achievement-highlight-item {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .achievement-modal-close {
+  background: rgba(30, 41, 59, 0.9);
+  border-color: rgba(148, 163, 184, 0.2);
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .achievement-goodie-chip {
+  background: rgba(30, 41, 59, 0.85);
+  border-color: rgba(148, 163, 184, 0.18);
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .achievement-media-block {
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+@media (max-width: 576px) {
+  .achievement-modal-overlay {
+    padding: 0.75rem;
+  }
+  .achievement-modal-header {
+    padding: 1rem 1.15rem;
+  }
+  .achievement-modal-body {
+    padding: 1.1rem 1.15rem 1.25rem;
+  }
+  .achievement-modal-actions .project-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 
 
 
