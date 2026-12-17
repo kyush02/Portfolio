@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 
 const ACHIEVEMENTS_DATA = [
   {
@@ -327,165 +328,167 @@ export default function AchievementsSection() {
         </div>
       </div>
 
-      {/* Achievement Detail Tab / Modal */}
-      {selectedAchievement && (
-        <div
-          className="achievement-modal-overlay"
-          onClick={() => setSelectedId(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${selectedAchievement.title} Details`}
-        >
-          <div className="achievement-modal-card" onClick={(e) => e.stopPropagation()}>
-            {/* Modal Header */}
-            <div className="achievement-modal-header">
-              <div className="achievement-modal-title-group">
-                <div className="achievement-icon-wrapper" aria-hidden="true">
-                  <span className="achievement-icon">{selectedAchievement.icon}</span>
-                </div>
-                <div>
-                  <div className="achievement-modal-badges">
-                    <span className="achievement-date">{selectedAchievement.date}</span>
-                    <span className="achievement-role-chip">{selectedAchievement.role}</span>
+      {/* Achievement Detail Tab / Modal (portaled to body so transform ancestors don't affect fixed centering) */}
+      {selectedAchievement &&
+        createPortal(
+          <div
+            className="achievement-modal-overlay"
+            onClick={() => setSelectedId(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${selectedAchievement.title} Details`}
+          >
+            <div className="achievement-modal-card" onClick={(e) => e.stopPropagation()}>
+              {/* Modal Header */}
+              <div className="achievement-modal-header">
+                <div className="achievement-modal-title-group">
+                  <div className="achievement-icon-wrapper" aria-hidden="true">
+                    <span className="achievement-icon">{selectedAchievement.icon}</span>
                   </div>
-                  <h3 className="achievement-modal-title">{selectedAchievement.title}</h3>
+                  <div>
+                    <div className="achievement-modal-badges">
+                      <span className="achievement-date">{selectedAchievement.date}</span>
+                      <span className="achievement-role-chip">{selectedAchievement.role}</span>
+                    </div>
+                    <h3 className="achievement-modal-title">{selectedAchievement.title}</h3>
+                  </div>
                 </div>
+
+                <button
+                  type="button"
+                  className="achievement-modal-close"
+                  onClick={() => setSelectedId(null)}
+                  aria-label="Close achievement details"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
               </div>
 
-              <button
-                type="button"
-                className="achievement-modal-close"
-                onClick={() => setSelectedId(null)}
-                aria-label="Close achievement details"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
-              </button>
-            </div>
-
-            {/* Modal Body */}
-            <div className="achievement-modal-body">
-              <div className="achievement-work-header">
-                <span className="achievement-work-eyebrow">WORK &amp; CONTRIBUTION</span>
-                <h4 className="achievement-work-title">{selectedAchievement.workTitle}</h4>
-              </div>
-
-              <p className="achievement-modal-summary">{selectedAchievement.summary}</p>
-
-              {/* Images Preview (if available) */}
-              {selectedAchievement.images && selectedAchievement.images.length > 0 && (
-                <div className="achievement-media-block">
-                  <div className="achievement-media-frame">
-                    <img
-                      src={selectedAchievement.images[activeImageIdx]?.src}
-                      alt={selectedAchievement.images[activeImageIdx]?.caption}
-                      className={`achievement-media-img ${
-                        selectedAchievement.images[activeImageIdx]?.isContain ? 'is-contain' : ''
-                      }`}
-                    />
-                  </div>
-                  <div className="achievement-media-footer">
-                    <span className="achievement-media-caption">
-                      {selectedAchievement.images[activeImageIdx]?.caption}
-                    </span>
-                    {selectedAchievement.images.length > 1 && (
-                      <div className="achievement-media-thumbs">
-                        {selectedAchievement.images.map((img, idx) => (
-                          <button
-                            key={img.src}
-                            type="button"
-                            onClick={() => setActiveImageIdx(idx)}
-                            className={`achievement-thumb-dot ${idx === activeImageIdx ? 'active' : ''}`}
-                            aria-label={`View image ${idx + 1}: ${img.caption}`}
-                          />
-                        ))}
-                      </div>
-                    )}
-                  </div>
+              {/* Modal Body */}
+              <div className="achievement-modal-body">
+                <div className="achievement-work-header">
+                  <span className="achievement-work-eyebrow">WORK &amp; CONTRIBUTION</span>
+                  <h4 className="achievement-work-title">{selectedAchievement.workTitle}</h4>
                 </div>
-              )}
 
-              {/* Google Cloud Study Jams Goodies Grid */}
-              {selectedAchievement.goodies && selectedAchievement.goodies.length > 0 && (
-                <div className="achievement-goodies-block">
-                  <span className="achievement-work-eyebrow">SWAGS &amp; GOODIES EARNED</span>
-                  <div className="achievement-goodies-grid">
-                    {selectedAchievement.goodies.map((g) => (
-                      <div key={g.label} className="achievement-goodie-chip">
-                        <span className="goodie-emoji" aria-hidden="true">{g.emoji}</span>
-                        <span className="goodie-label">{g.label}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+                <p className="achievement-modal-summary">{selectedAchievement.summary}</p>
 
-              {/* Key Highlights */}
-              <ul className="achievement-highlights-list">
-                {selectedAchievement.highlights.map((point, idx) => (
-                  <li key={idx} className="achievement-highlight-item">
-                    <span className="feature-icon" aria-hidden="true">
-                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
-                        <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.25" />
-                        <path
-                          d="M5 8.2l2 2 4-4.2"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Tech / Skill Tags */}
-              <div className="achievement-modal-tags">
-                {selectedAchievement.tags.map((tag) => (
-                  <span key={tag} className="project-tech-badge">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              {/* Action Links */}
-              {selectedAchievement.links && selectedAchievement.links.length > 0 && (
-                <div className="achievement-modal-actions">
-                  {selectedAchievement.links.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`project-btn ${link.primary ? 'project-btn-primary' : 'project-btn-secondary'}`}
-                    >
-                      {link.icon === 'github' && (
-                        <svg className="btn-icon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
-                          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-                        </svg>
+                {/* Images Preview (if available) */}
+                {selectedAchievement.images && selectedAchievement.images.length > 0 && (
+                  <div className="achievement-media-block">
+                    <div className="achievement-media-frame">
+                      <img
+                        src={selectedAchievement.images[activeImageIdx]?.src}
+                        alt={selectedAchievement.images[activeImageIdx]?.caption}
+                        className={`achievement-media-img ${
+                          selectedAchievement.images[activeImageIdx]?.isContain ? 'is-contain' : ''
+                        }`}
+                      />
+                    </div>
+                    <div className="achievement-media-footer">
+                      <span className="achievement-media-caption">
+                        {selectedAchievement.images[activeImageIdx]?.caption}
+                      </span>
+                      {selectedAchievement.images.length > 1 && (
+                        <div className="achievement-media-thumbs">
+                          {selectedAchievement.images.map((img, idx) => (
+                            <button
+                              key={img.src}
+                              type="button"
+                              onClick={() => setActiveImageIdx(idx)}
+                              className={`achievement-thumb-dot ${idx === activeImageIdx ? 'active' : ''}`}
+                              aria-label={`View image ${idx + 1}: ${img.caption}`}
+                            />
+                          ))}
+                        </div>
                       )}
-                      <span>{link.label}</span>
-                      {link.icon === 'external' && (
-                        <svg className="btn-icon" viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true">
+                    </div>
+                  </div>
+                )}
+
+                {/* Google Cloud Study Jams Goodies Grid */}
+                {selectedAchievement.goodies && selectedAchievement.goodies.length > 0 && (
+                  <div className="achievement-goodies-block">
+                    <span className="achievement-work-eyebrow">SWAGS &amp; GOODIES EARNED</span>
+                    <div className="achievement-goodies-grid">
+                      {selectedAchievement.goodies.map((g) => (
+                        <div key={g.label} className="achievement-goodie-chip">
+                          <span className="goodie-emoji" aria-hidden="true">{g.emoji}</span>
+                          <span className="goodie-label">{g.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Key Highlights */}
+                <ul className="achievement-highlights-list">
+                  {selectedAchievement.highlights.map((point, idx) => (
+                    <li key={idx} className="achievement-highlight-item">
+                      <span className="feature-icon" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+                          <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.25" />
                           <path
-                            fillRule="evenodd"
-                            d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
-                            clipRule="evenodd"
+                            d="M5 8.2l2 2 4-4.2"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
                           />
                         </svg>
-                      )}
-                    </a>
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Tech / Skill Tags */}
+                <div className="achievement-modal-tags">
+                  {selectedAchievement.tags.map((tag) => (
+                    <span key={tag} className="project-tech-badge">
+                      {tag}
+                    </span>
                   ))}
                 </div>
-              )}
+
+                {/* Action Links */}
+                {selectedAchievement.links && selectedAchievement.links.length > 0 && (
+                  <div className="achievement-modal-actions">
+                    {selectedAchievement.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`project-btn ${link.primary ? 'project-btn-primary' : 'project-btn-secondary'}`}
+                      >
+                        {link.icon === 'github' && (
+                          <svg className="btn-icon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                          </svg>
+                        )}
+                        <span>{link.label}</span>
+                        {link.icon === 'external' && (
+                          <svg className="btn-icon" viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true">
+                            <path
+                              fillRule="evenodd"
+                              d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
+                              clipRule="evenodd"
+                            />
+                          </svg>
+                        )}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
