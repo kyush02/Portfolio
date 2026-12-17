@@ -23,6 +23,7 @@ import ContactSection from './ContactSection';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import ResumeModal from './ResumeModal';
+import ThemeToggle from './ThemeToggle';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 
@@ -37,6 +38,26 @@ function App() {
   const [index, setIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('portfolio_theme');
+      if (saved === 'dark' || saved === 'light') return saved;
+    }
+    return 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('portfolio_theme', theme);
+    } catch {
+      // Ignore storage failures
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
   
   const [aboutVisible, setAboutVisible] = useState(true);
   const aboutRef = useRef(null);
@@ -126,7 +147,10 @@ function App() {
           }}
         />
       ) : (
-        <Navbar onOpenResume={() => setIsResumeOpen(true)} />
+        <>
+          <Navbar onOpenResume={() => setIsResumeOpen(true)} />
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
+        </>
       )}
       <FluidBackground />
       <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />

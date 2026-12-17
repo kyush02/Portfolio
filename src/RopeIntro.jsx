@@ -426,25 +426,25 @@ export default function RopeIntro({ onComplete }) {
           underneath — this must be earlier in the DOM than the rope layer
           below, or it paints over the canvas and hides everything. */}
       <div
+        className="rope-curtain-panel"
         style={{
           position: 'absolute',
           top: 0,
           left: 0,
           width: '50%',
           height: '100%',
-          background: '#FFFFFF',
           transform: reveal ? 'translateX(-100%)' : 'translateX(0%)',
           transition: 'transform 0.85s cubic-bezier(0.65, 0, 0.35, 1)',
         }}
       />
       <div
+        className="rope-curtain-panel"
         style={{
           position: 'absolute',
           top: 0,
           right: 0,
           width: '50%',
           height: '100%',
-          background: '#FFFFFF',
           transform: reveal ? 'translateX(100%)' : 'translateX(0%)',
           transition: 'transform 0.85s cubic-bezier(0.65, 0, 0.35, 1)',
         }}
@@ -466,6 +466,7 @@ export default function RopeIntro({ onComplete }) {
 
         {showPrompt && !fadeOut && (
           <div
+            className="rope-prompt-overlay"
             style={{
               position: 'absolute',
               left: '50%',
@@ -473,7 +474,6 @@ export default function RopeIntro({ onComplete }) {
               transform: 'translateX(-50%)',
               textAlign: 'center',
               fontFamily: 'system-ui, sans-serif',
-              color: '#4a4a4a',
               letterSpacing: '0.15em',
               fontSize: '13px',
               fontWeight: 600,
@@ -489,15 +489,13 @@ export default function RopeIntro({ onComplete }) {
 
         <button
           onClick={handleComplete}
+          className="rope-skip-btn"
           style={{
             position: 'absolute',
             top: 24,
             right: 24,
             padding: '10px 20px',
             borderRadius: 999,
-            border: '1px solid #ccc',
-            background: 'transparent',
-            color: '#444',
             fontSize: 12,
             letterSpacing: '0.1em',
             textTransform: 'uppercase',

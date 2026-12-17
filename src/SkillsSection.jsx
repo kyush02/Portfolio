@@ -125,7 +125,7 @@ function SkillIcon({ iconId }) {
     case 'vercel':
       return (
         <svg viewBox="0 0 76 65" width="38" height="33" aria-hidden="true">
-          <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" fill="#000000"/>
+          <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" fill="currentColor" />
         </svg>
       );
     case 'supabase':
@@ -216,7 +216,7 @@ function RopeSvg({ height }) {
       preserveAspectRatio="none"
       aria-hidden="true"
     >
-      <path d={d} stroke="#c4c4c4" strokeWidth="1.6" fill="none" strokeLinecap="round"/>
+      <path d={d} className="skill-rope-path" stroke="#c4c4c4" strokeWidth="1.6" fill="none" strokeLinecap="round"/>
     </svg>
   );
 }

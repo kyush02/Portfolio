@@ -4,9 +4,11 @@ body {
   margin: 0;
   padding: 0;
   background-color: #ffffff;
+  color: #0f172a;
   font-family: 'Inter', 'Noto Sans Devanagari', 'Noto Sans JP', 'Noto Sans KR', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 #root {
@@ -1242,6 +1244,7 @@ body {
   border-radius: 14px;
   padding: 0.85rem 0.95rem 0.75rem;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+  color: #0f172a;
   cursor: default;
   min-width: 72px;
   opacity: 0;
@@ -3260,6 +3263,642 @@ section,
     width: 100%;
     justify-content: center;
   }
+}
+
+/* ==========================================================================
+   Rope Intro Theme Classes
+   ========================================================================== */
+.rope-curtain-panel {
+  background: #ffffff;
+}
+
+.rope-prompt-overlay {
+  color: #4a4a4a;
+}
+
+.rope-skip-btn {
+  border: 1px solid #cccccc;
+  background: transparent;
+  color: #444444;
+}
+
+.rope-skip-btn:hover {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+/* ==========================================================================
+   Top-Right Theme Toggle Button (Light / Dark)
+   ========================================================================== */
+.theme-toggle-btn {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.5rem;
+  z-index: 9999;
+  height: 44px;
+  padding: 0 0.95rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.825rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  pointer-events: auto !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle-btn:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+}
+
+.theme-toggle-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.theme-toggle-btn:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.theme-toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .theme-toggle-btn {
+    top: 0.85rem;
+    right: 4.15rem;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  .theme-toggle-label {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Dark Theme Alignment ([data-theme="dark"])
+   ========================================================================== */
+[data-theme="dark"] body {
+  background-color: #070b14;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .rope-intro {
+  background-color: #070b14;
+}
+
+[data-theme="dark"] .rope-curtain-panel {
+  background: #070b14;
+}
+
+[data-theme="dark"] .rope-prompt-overlay,
+[data-theme="dark"] .rope-prompt-text,
+[data-theme="dark"] .rope-arrow {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .rope-skip-btn {
+  border-color: rgba(148, 163, 184, 0.3);
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .rope-skip-btn:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+/* Theme Toggle & Floating Navbar */
+[data-theme="dark"] .theme-toggle-btn {
+  background: rgba(15, 23, 42, 0.84);
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25);
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .theme-toggle-btn:hover {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .floating-navbar {
+  background: rgba(15, 23, 42, 0.84);
+  border-color: rgba(148, 163, 184, 0.2);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .nav-icon-btn {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .nav-icon-btn:hover {
+  color: #ffffff;
+  background: #2563eb;
+}
+
+[data-theme="dark"] .nav-tooltip {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+[data-theme="dark"] .nav-tooltip::after {
+  border-color: transparent transparent #1e293b transparent;
+}
+
+@media (max-width: 768px) {
+  [data-theme="dark"] .mobile-nav-toggle-btn {
+    background: rgba(15, 23, 42, 0.84);
+    color: #f8fafc;
+    border-color: rgba(148, 163, 184, 0.22);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  [data-theme="dark"] .mobile-nav-toggle-btn:hover {
+    background: rgba(30, 41, 59, 0.95);
+    border-color: rgba(59, 130, 246, 0.5);
+  }
+
+  [data-theme="dark"] .mobile-nav-toggle-btn.is-active {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #3b82f6;
+  }
+}
+
+/* Hero Section */
+[data-theme="dark"] .greeting {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .name {
+  color: #f8fafc;
+}
+
+/* Section Headings & Subtitles */
+[data-theme="dark"] .about-section-heading,
+[data-theme="dark"] .projects-section-heading,
+[data-theme="dark"] .skills-section-heading,
+[data-theme="dark"] .achievements-section-heading,
+[data-theme="dark"] .certifications-section-heading,
+[data-theme="dark"] .contact-section-heading {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .about-section-heading.has-dash::before,
+[data-theme="dark"] .projects-section-heading.has-dash::before,
+[data-theme="dark"] .skills-section-heading.has-dash::before,
+[data-theme="dark"] .achievements-section-heading.has-dash::before,
+[data-theme="dark"] .certifications-section-heading.has-dash::before,
+[data-theme="dark"] .contact-section-heading.has-dash::before {
+  background-color: #3b82f6;
+}
+
+[data-theme="dark"] .projects-section-subtitle,
+[data-theme="dark"] .achievements-section-subtitle,
+[data-theme="dark"] .certifications-section-subtitle,
+[data-theme="dark"] .contact-section-subtitle {
+  color: #94a3b8;
+}
+
+/* About & Education Cards */
+[data-theme="dark"] .about-me-card,
+[data-theme="dark"] .education-card {
+  background: rgba(15, 23, 42, 0.74);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(148, 163, 184, 0.14);
+  box-shadow: 0 12px 34px rgba(2, 6, 23, 0.45);
+}
+
+[data-theme="dark"] .about-me-card:hover,
+[data-theme="dark"] .education-card:hover {
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.14);
+}
+
+[data-theme="dark"] .about-text {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .about-text strong {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .education-degree {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .education-institute {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .education-duration {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .education-card-badge {
+  color: #e2e8f0;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+/* Projects Section */
+[data-theme="dark"] .project-showcase-card {
+  background: rgba(15, 23, 42, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(148, 163, 184, 0.14);
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.45);
+}
+
+[data-theme="dark"] .project-showcase-card:hover {
+  border-color: rgba(59, 130, 246, 0.42);
+  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.14);
+}
+
+[data-theme="dark"] .project-showcase-card.is-expanded {
+  border-color: rgba(59, 130, 246, 0.35);
+  box-shadow: 0 18px 44px rgba(2, 6, 23, 0.6);
+}
+
+[data-theme="dark"] .project-title {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .project-showcase-card:hover .project-title {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .project-subtitle,
+[data-theme="dark"] .project-platform,
+[data-theme="dark"] .project-subheading,
+[data-theme="dark"] .gallery-heading,
+[data-theme="dark"] .gallery-counter {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .project-description {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .project-feature-item {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .feature-icon {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .project-tech-badge {
+  color: #cbd5e1;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+[data-theme="dark"] .project-tech-badge:hover {
+  background: #334155;
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .project-btn-secondary {
+  background: rgba(30, 41, 59, 0.85);
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.24);
+  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.35);
+}
+
+[data-theme="dark"] .project-btn-secondary:hover {
+  background: #1e293b;
+  border-color: #60a5fa;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.2);
+}
+
+[data-theme="dark"] .gallery-card {
+  border-color: rgba(148, 163, 184, 0.2);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .gallery-nav-btn {
+  background: rgba(15, 23, 42, 0.86);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .gallery-nav-btn:hover {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .gallery-dot {
+  background: #334155;
+}
+
+[data-theme="dark"] .gallery-dot:hover {
+  background: #475569;
+}
+
+[data-theme="dark"] .gallery-dot.active {
+  background: #3b82f6;
+}
+
+/* Skills Section */
+[data-theme="dark"] .skill-tab {
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 4px 14px rgba(2, 6, 23, 0.35);
+}
+
+[data-theme="dark"] .skill-tab:hover {
+  border-color: rgba(59, 130, 246, 0.45);
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .skill-tab--active,
+[data-theme="dark"] .skill-tab--active:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+[data-theme="dark"] .skills-hang-area {
+  border-top-color: rgba(148, 163, 184, 0.14);
+}
+
+[data-theme="dark"] .skill-rope-path {
+  stroke: #475569;
+}
+
+[data-theme="dark"] .skill-card {
+  background: rgba(15, 23, 42, 0.84);
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.5);
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .skill-card:hover {
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.22);
+}
+
+[data-theme="dark"] .skill-name {
+  color: #e2e8f0;
+}
+
+/* Achievements Timeline */
+[data-theme="dark"] .timeline-spine {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 55%, #1e293b 100%);
+}
+
+[data-theme="dark"] .timeline-node {
+  background: #0f172a;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22), 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .achievement-card {
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(148, 163, 184, 0.14);
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
+}
+
+[data-theme="dark"] .achievement-card:hover {
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: 0 16px 36px rgba(37, 99, 235, 0.16);
+}
+
+[data-theme="dark"] .achievement-icon-wrapper {
+  background: rgba(59, 130, 246, 0.15);
+}
+
+[data-theme="dark"] .achievement-title {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .achievement-date {
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.15);
+}
+
+[data-theme="dark"] .achievement-description {
+  color: #cbd5e1;
+}
+
+/* Certifications Section */
+[data-theme="dark"] .cert-tab {
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 4px 14px rgba(2, 6, 23, 0.35);
+}
+
+[data-theme="dark"] .cert-tab:hover {
+  border-color: rgba(59, 130, 246, 0.45);
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .cert-tab--active,
+[data-theme="dark"] .cert-tab--active:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+[data-theme="dark"] .cert-viewer-card {
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(148, 163, 184, 0.14);
+  box-shadow: 0 14px 38px rgba(2, 6, 23, 0.5);
+}
+
+[data-theme="dark"] .cert-meta-header {
+  border-bottom-color: rgba(148, 163, 184, 0.12);
+}
+
+[data-theme="dark"] .cert-icon-badge {
+  background: rgba(59, 130, 246, 0.15);
+}
+
+[data-theme="dark"] .cert-title {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .cert-issuer-date {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .cert-issuer {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .cert-description {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .cert-image-container {
+  background: #0b1120;
+  border-color: rgba(148, 163, 184, 0.12);
+}
+
+[data-theme="dark"] .cert-placeholder-content h4 {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .cert-placeholder-content p {
+  color: #94a3b8;
+}
+
+/* Contact Section & Form */
+[data-theme="dark"] .contact-card {
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(148, 163, 184, 0.14);
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.4);
+}
+
+[data-theme="dark"] .contact-card:hover {
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.18);
+}
+
+[data-theme="dark"] .contact-icon-wrapper {
+  background: rgba(30, 41, 59, 0.92);
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .contact-label {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .contact-value {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .contact-form-container {
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(148, 163, 184, 0.14);
+  box-shadow: 0 14px 38px rgba(2, 6, 23, 0.5);
+}
+
+[data-theme="dark"] .form-header-block {
+  border-bottom-color: rgba(148, 163, 184, 0.12);
+}
+
+[data-theme="dark"] .form-title {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .form-subtitle {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .form-label {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .form-input,
+[data-theme="dark"] .form-textarea {
+  background: rgba(10, 15, 28, 0.9);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .form-input:focus,
+[data-theme="dark"] .form-textarea:focus {
+  background: #0f172a;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+[data-theme="dark"] .form-input::placeholder,
+[data-theme="dark"] .form-textarea::placeholder {
+  color: #64748b;
+}
+
+[data-theme="dark"] .form-status-alert.status-success {
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+[data-theme="dark"] .form-status-alert.status-error {
+  background: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+[data-theme="dark"] .mailto-fallback-box {
+  background: rgba(15, 23, 42, 0.9);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+[data-theme="dark"] .mailto-fallback-text {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .mailto-fallback-btn {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+/* Footer & Resume Modal */
+[data-theme="dark"] .portfolio-footer {
+  border-top-color: rgba(148, 163, 184, 0.12);
+}
+
+[data-theme="dark"] .footer-name {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .footer-location {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .footer-copy {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .resume-modal-container {
+  background: #0f172a;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(148, 163, 184, 0.2);
+}
+
+[data-theme="dark"] .resume-modal-body {
+  background: #0b1120;
 }
 
 
