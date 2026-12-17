@@ -23,7 +23,6 @@ import ContactSection from './ContactSection';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import ResumeModal from './ResumeModal';
-import VisitorCounter from './VisitorCounter';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 
@@ -127,10 +126,7 @@ function App() {
           }}
         />
       ) : (
-        <>
-          <VisitorCounter />
-          <Navbar onOpenResume={() => setIsResumeOpen(true)} />
-        </>
+        <Navbar onOpenResume={() => setIsResumeOpen(true)} />
       )}
       <FluidBackground />
       <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
