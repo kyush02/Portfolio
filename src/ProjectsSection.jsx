@@ -131,6 +131,63 @@ const PROJECTS = [
     ],
     addressText: 'skiply • smart attendance platform',
   },
+  {
+    id: 'ocula-ai',
+    title: 'OculaAI',
+    badge: 'Explainable DR Screening',
+    platform: 'MATLAB • Flask Web App',
+    description:
+      'An explainable, quality-aware Diabetic Retinopathy screening prototype built for rural telemedicine and human-in-the-loop referral workflows (SIH 2026 — Team Sweet Syntax). It combines a locked ResNet-50 grading model with Image Quality Assessment, Platt probability calibration, Grad-CAM heatmaps, runtime domain-shift monitoring, and a Simulink district-scale Digital Twin.',
+    features: [
+      'Retinal suitability gate & Image Quality Assessment (IQA) safety checks',
+      '5-class DR grading (0–4) with calibrated Referable-DR screening (98.88% sensitivity)',
+      'Grad-CAM spatial explainability & independent ResNet-50 domain-shift monitor',
+      'Human-in-the-loop specialist review portal, audit logs & Simulink Digital Twin',
+    ],
+    techStack: ['MATLAB', 'ResNet-50', 'Python / Flask', 'Simulink', 'Grad-CAM', 'HTML / CSS / JS'],
+    buttons: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/kyush02/SIH-26038_Sweet_Syntax',
+        primary: true,
+        ariaLabel: 'View OculaAI (SIH-26038 Sweet Syntax) GitHub Repository (opens in new tab)',
+        icon: 'github',
+      },
+    ],
+    slides: [
+      {
+        image: '/projects/ocula-ai/ocula_1.png',
+        title: 'Retinal Fundus Screening Portal',
+        description:
+          'Drag-and-drop macula-centered fundus uploader with 224×224 RGB preprocessing and fail-closed MATLAB inference trigger',
+      },
+      {
+        image: '/projects/ocula-ai/ocula_2.png',
+        title: 'Diagnostic Screening & Domain-Shift Monitor',
+        description:
+          'Calibrated Grade 3 Referable-DR detection (89.4% probability) paired with APTOS-2019 avg_pool distribution monitoring',
+      },
+      {
+        image: '/projects/ocula-ai/ocula_3.png',
+        title: 'Grad-CAM Explainability & Evidence',
+        description:
+          'Side-by-side original fundus and res5c_branch2c Grad-CAM heatmap with Layer 1 PDF report and model evidence package',
+      },
+      {
+        image: '/projects/ocula-ai/ocula_4.png',
+        title: 'Specialist Review & Case Queue',
+        description:
+          'Human-in-the-loop specialist portal for reviewing AI grades, referral IDs, retinal morphology, and audit traceability',
+      },
+      {
+        image: '/projects/ocula-ai/ocula_5.png',
+        title: 'Controlled Adaptation & Guardrails',
+        description:
+          'Zero-leakage IDRiD calibration evaluation with predefined specificity/ECE guardrails and automated rollback verification',
+      },
+    ],
+    addressText: 'ocula-ai • sih-26038 explainable dr screening',
+  },
 ];
 
 function ProjectCard({ project, index, isExpanded, onToggle }) {
