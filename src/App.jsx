@@ -157,7 +157,7 @@ function App() {
 
 
 
-      <div className="portfolio-container">
+      <main className="portfolio-container">
         <section className="hero-section">
           <div ref={heroTextRef} className="portfolio-content" style={{ transform: 'scale(1)', willChange: 'transform' }}>
             <h2 className="greeting">{greeting} , I'm</h2>
@@ -231,7 +231,7 @@ function App() {
         <ProjectsSection />
         <ContactSection />
         <Footer />
-      </div>
+      </main>
     </>
   )
 }
